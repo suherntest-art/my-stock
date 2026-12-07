@@ -1,0 +1,26 @@
+[project]
+name = "my-stock"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "suhern_test", email = "suhern.test@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "finmind>=1.9.11",
+    "lightgbm>=4.7.0",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.9.1",
+    "seaborn>=0.13.2",
+    "tqdm>=4.70.1",
+    "yfinance>=1.8.0",
+]
+
+[project.scripts]
+my-stock = "my_stock:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
