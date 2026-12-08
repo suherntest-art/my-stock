@@ -320,7 +320,33 @@ with tab2:
     st.markdown("#### 3. 詳細分類評估報告 (Classification Report)")
     report_dict = classification_report(y_test, y_pred, output_dict=True, zero_division=0)
     report_df = pd.DataFrame(report_dict).transpose()
-    st.dataframe(report_df.style.format("{:.3f}"), use_container_width=True)
+    # 重新排列欄位順序並將標題與索引都改為中文
+    report_df = report_df[['precision', 'recall', 'f1-score', 'support']].rename(
+        index={
+            '0': '上漲 (0)',
+            '1': '平盤 (1)',
+            '2': '下跌 (2)',
+            'accuracy': '整體準確率 (Accuracy)',
+            'macro avg': '宏觀平均 (Macro Avg)',
+            'weighted avg': '加權平均 (Weighted Avg)'
+        },
+        columns={
+            'precision': '精確率 (Precision)',
+            'recall': '召回率 (Recall)',
+            'f1-score': '綜合指標 (F1-score)',
+            'support': '樣本天數 (Support)'
+        }
+    )
+    # 前三欄顯示小數點後 3 位，樣本天數顯示整數
+    st.dataframe(
+        report_df.style.format({
+            '精確率 (Precision)': '{:.3f}',
+            '召回率 (Recall)': '{:.3f}',
+            '綜合指標 (F1-score)': '{:.3f}',
+            '樣本天數 (Support)': '{:.0f}'
+        }),
+        use_container_width=True
+    )
 
 # --- 分頁 3：實務買賣訊號與回測績效 ---
 with tab3:
