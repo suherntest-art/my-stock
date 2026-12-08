@@ -173,6 +173,12 @@ features = [
 ]
 
 df_clean = df.dropna().copy()
+
+# 防呆機制：檢查有效歷史資料是否足夠（新上市股票可能不足 60 天算不出季線）
+if len(df_clean) < 50:
+    st.warning(f"⚠️ **{stock_name} ({ticker_symbol})** 的有效歷史交易資料僅有 **{len(df_clean)} 筆**（可能為近期新掛牌股票），不足以計算季線與訓練機器學習模型。請改選掛牌滿 1 年以上的股票！")
+    st.stop()
+
 X = df_clean[features]
 y = df_clean['Target']
 
@@ -181,6 +187,11 @@ X_train, X_test = X.iloc[:split_idx], X.iloc[split_idx:]
 y_train, y_test = y.iloc[:split_idx], y.iloc[split_idx:]
 test_dates = df_clean.index[split_idx:]
 test_prices = df_clean['Close'].iloc[split_idx:]
+
+# 防呆機制：檢查訓練集是否同時包含「上漲(0)、平盤(1)、下跌(2)」三種情境（門檻設太高時可能發生）
+if y_train.nunique() < 3:
+    st.warning(f"⚠️ 在目前的漲跌幅門檻（**±{threshold*100:.1f}%**）下，**{stock_name} ({ticker_symbol})** 的訓練集缺乏部分漲跌類別（僅出現 {y_train.nunique()} 種類別），無法進行三分類訓練。請調低「漲跌幅定義門檻」或拉長「歷史資料區間」！")
+    st.stop()
 
 if model_choice == "LightGBM":
     model = lgb.LGBMClassifier(n_estimators=70, learning_rate=0.05, max_depth=3, random_state=42, verbose=-1)
