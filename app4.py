@@ -55,11 +55,11 @@ st.sidebar.caption(f"✅ 已自動辨識：**{stock_name} ({ticker_symbol})**｜
 period = st.sidebar.selectbox(
     "歷史資料區間",
     options=[f"{i}y" for i in range(1, 11)],
-    index=4,
+    index=5,
     format_func=lambda x: f"{x.replace('y', '')} 年"
 )
 future_days = st.sidebar.slider("預測未來幾天表現 (交易日)", min_value=1, max_value=20, value=5)
-threshold = st.sidebar.slider("漲跌幅定義門檻 (%)", min_value=1.0, max_value=10.0, value=3.0, step=0.5) / 100
+threshold = st.sidebar.slider("漲跌幅定義門檻 (%)", min_value=1.0, max_value=10.0, value=2.5, step=0.5) / 100
 split_ratio = st.sidebar.slider("訓練集比例", min_value=0.6, max_value=0.9, value=0.8, step=0.05)
 ENSEMBLE_LABEL = "Ensemble (三模型平均)"
 model_choice = st.sidebar.selectbox(
