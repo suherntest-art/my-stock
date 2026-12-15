@@ -832,7 +832,7 @@ with tab1:
     with col_eda2:
         st.subheader("3. 特徵與未來報酬率相關性熱力圖")
         corr_cols = features + ['Future_Return']
-        corr_matrix = df_clean[corr_cols].corr()
+        corr_matrix = df_clean[corr_cols].corr()   # corr() 預設就是 Pearson(皮爾森)
         fig_corr = px.imshow(
             corr_matrix, text_auto=".2f", aspect="auto",
             color_continuous_scale="RdBu_r", zmin=-1, zmax=1,
